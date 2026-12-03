@@ -1,0 +1,7 @@
+# Jangan pernah meng-upload kunci rahasia ke GitHub
+.streamlit/secrets.toml
+*.json
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
