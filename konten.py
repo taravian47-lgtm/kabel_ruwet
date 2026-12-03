@@ -79,7 +79,7 @@ KEGIATAN = [
 # anggota dengan jabatan yang diawali kata "Koordinator".
 # =====================================================================
 PEMBINA = {"nama": "[Nama Pembina / Romo]", "jabatan": "Pembina"}
-KETUA = {"nama": "[Nama Ketua]", "jabatan": "Ketua Tim Multimedia"}
+KETUA = {"nama": "Alexander Bram Hendrawan", "jabatan": "Ketua Tim Multimedia"}
 
 # Jangan ubah nama bidang kalau tidak perlu: nama di sini harus sama persis
 # dengan isian "bidang" pada ANGGOTA dan nama kunci pada INVENTARIS.
@@ -120,7 +120,7 @@ BIDANG = {
 # =====================================================================
 ANGGOTA = [
     # ---- Audio ----
-    {"nama": "Nama Koordinator Audio", "bidang": "Audio", "jabatan": "Koordinator",
+    {"nama": "Guruh viantara Putra", "bidang": "Audio", "jabatan": "Koordinator",
      "tentang": "[Satu kalimat tentang diri Anda.]", "foto": ""},
     {"nama": "Nama Anggota Audio 1", "bidang": "Audio", "jabatan": "Anggota",
      "tentang": "[Satu kalimat tentang diri Anda.]", "foto": ""},
@@ -128,7 +128,7 @@ ANGGOTA = [
      "tentang": "[Satu kalimat tentang diri Anda.]", "foto": ""},
 
     # ---- Jaringan Internet ----
-    {"nama": "Nama Koordinator Internet", "bidang": "Jaringan Internet", "jabatan": "Koordinator",
+    {"nama": "Franciscus Aldy Nugroho", "bidang": "Jaringan Internet", "jabatan": "Koordinator",
      "tentang": "[Satu kalimat tentang diri Anda.]", "foto": ""},
     {"nama": "Nama Anggota Internet 1", "bidang": "Jaringan Internet", "jabatan": "Anggota",
      "tentang": "[Satu kalimat tentang diri Anda.]", "foto": ""},
@@ -136,7 +136,7 @@ ANGGOTA = [
      "tentang": "[Satu kalimat tentang diri Anda.]", "foto": ""},
 
     # ---- Listrik ----
-    {"nama": "Nama Koordinator Listrik", "bidang": "Listrik", "jabatan": "Koordinator",
+    {"nama": "Dims sangar", "bidang": "Listrik", "jabatan": "Koordinator",
      "tentang": "[Satu kalimat tentang diri Anda.]", "foto": ""},
     {"nama": "Nama Anggota Listrik 1", "bidang": "Listrik", "jabatan": "Anggota",
      "tentang": "[Satu kalimat tentang diri Anda.]", "foto": ""},
@@ -144,7 +144,7 @@ ANGGOTA = [
      "tentang": "[Satu kalimat tentang diri Anda.]", "foto": ""},
 
     # ---- Jaringan Video ----
-    {"nama": "Nama Koordinator Video", "bidang": "Jaringan Video", "jabatan": "Koordinator",
+    {"nama": "Dita Wati", "bidang": "Jaringan Video", "jabatan": "Koordinator",
      "tentang": "[Satu kalimat tentang diri Anda.]", "foto": ""},
     {"nama": "Nama Anggota Video 1", "bidang": "Jaringan Video", "jabatan": "Anggota",
      "tentang": "[Satu kalimat tentang diri Anda.]", "foto": ""},
