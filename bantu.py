@@ -323,7 +323,7 @@ h1, h2, h3 { font-family: 'Bricolage Grotesque', 'Trebuchet MS', system-ui, sans
 .kr-k b { display: block; margin-bottom: .15rem; }
 .kr-k span { color: #475467; font-size: .95rem; line-height: 1.5; }
 .kr-pimpinan { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }
-.kr-orang { background: #fff; border: 1px solid #000000; border-radius: 10px; padding: .8rem 1.3rem; min-width: 230px; text-align: center; }
+.kr-orang { background: #fff; color: #000000; border: 1px solid #000000; border-radius: 10px; padding: .8rem 1.3rem; min-width: 230px; text-align: center; }
 .kr-orang small { display: block; color: #667085; }
 .kr-garis { width: 2px; height: 24px; background: #98A2B3; margin: 0 auto; }
 .kr-bidang-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .8rem; }
