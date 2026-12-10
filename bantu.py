@@ -4,6 +4,7 @@ Untuk update rutin Anda TIDAK perlu mengubah file ini. Ubah isi website di konte
 """
 import base64
 import html
+import json
 import mimetypes
 import re
 import uuid
@@ -27,6 +28,7 @@ WARNA_INK = "#0F1B2D"
 
 SHEET_KERUSAKAN = "Kerusakan"
 SHEET_PEMINJAMAN = "Peminjaman"
+SHEET_INVENTARIS = "Inventaris"
 
 # Urutan kolom di Google Sheet. Jangan diubah setelah website dipakai.
 KOLOM = {
@@ -39,6 +41,9 @@ KOLOM = {
         "Rencana Kembali", "Kondisi Ambil", "Catatan Ambil", "Petugas Serah",
         "Status", "Waktu Kembali", "Kondisi Kembali", "Alat Bermasalah",
         "Catatan Kembali", "Petugas Terima",
+    ],
+    SHEET_INVENTARIS: [
+        "ID Alat", "Nama Alat", "Bidang", "Seri Pabrik", "Jumlah", "Lokasi", "Keterangan",
     ],
 }
 
@@ -69,15 +74,11 @@ def esc(teks) -> str:
 # ---------------------------------------------------------------------
 # Data alat & struktur tim (dibaca dari konten.py)
 # ---------------------------------------------------------------------
-def semua_alat() -> list:
-    return [alat for daftar in konten.INVENTARIS.values() for alat in daftar]
-
-
-def bidang_dari_alat(alat: str) -> str:
-    for bidang, daftar in konten.INVENTARIS.items():
-        if alat in daftar:
-            return bidang
-    return "Lainnya"
+def _ke_int(nilai, default: int = 0) -> int:
+    try:
+        return int(float(str(nilai).strip()))
+    except (ValueError, TypeError):
+        return default
 
 
 def anggota_bidang(bidang: str) -> list:
@@ -108,14 +109,24 @@ def gabung_alat(jumlah_per_alat: dict) -> str:
     return PEMISAH_ALAT.join(f"{nama} ×{n}" for nama, n in jumlah_per_alat.items())
 
 
-def pecah_alat(teks) -> list:
-    """'Mic 01 ×1; Kabel XLR ×4'  ->  ['Mic 01', 'Kabel XLR']"""
+def pecah_alat_detail(teks) -> list:
+    """'Mic [AUD-001] ×1; Kabel [AUD-007] ×4'  ->  [('Mic [AUD-001]', 1), ('Kabel [AUD-007]', 4)]"""
     hasil = []
     for bagian in str(teks).split(";"):
         bagian = bagian.strip()
-        if bagian:
-            hasil.append(bagian.rsplit("×", 1)[0].strip())
+        if not bagian:
+            continue
+        if "×" in bagian:
+            label, jumlah = bagian.rsplit("×", 1)
+            hasil.append((label.strip(), _ke_int(jumlah, 1)))
+        else:
+            hasil.append((bagian, 1))
     return hasil
+
+
+def pecah_alat(teks) -> list:
+    """'Mic [AUD-001] ×1; Kabel [AUD-007] ×4'  ->  ['Mic [AUD-001]', 'Kabel [AUD-007]']"""
+    return [label for label, _ in pecah_alat_detail(teks)]
 
 
 # ---------------------------------------------------------------------
@@ -128,10 +139,13 @@ class KoneksiError(Exception):
 @st.cache_resource(show_spinner=False)
 def _spreadsheet():
     try:
-        info = dict(st.secrets["gcp_service_account"])
+        if "gcp_json" in st.secrets:  # cara mudah: isi file JSON ditempel utuh
+            info = json.loads(st.secrets["gcp_json"])
+        else:  # cara lama: tiap kolom ditulis satu per satu
+            info = dict(st.secrets["gcp_service_account"])
         sheet_id = st.secrets["sheets"]["spreadsheet_id"]
     except Exception as e:
-        raise KoneksiError("Secrets Google Sheets belum diisi.") from e
+        raise KoneksiError("Secrets Google Sheets belum diisi atau formatnya salah.") from e
 
     kredensial = Credentials.from_service_account_info(info, scopes=SCOPES)
     sh = gspread.authorize(kredensial).open_by_key(sheet_id)
@@ -236,6 +250,150 @@ def tampilkan_tabel(df: pd.DataFrame, kolom: list, jumlah: int = None) -> None:
 
 
 # ---------------------------------------------------------------------
+# Inventaris alat (Google Sheet, tab "Inventaris")
+# ---------------------------------------------------------------------
+RE_ID_ALAT = re.compile(r"\[([A-Z]{2,5}-\d{3,})\]\s*$")
+KOLOM_TABEL_INVENTARIS = [
+    "ID Alat", "Nama Alat", "Bidang", "Seri Pabrik", "Jumlah", "Dipinjam", "Tersedia",
+    "Lokasi", "Keterangan",
+]
+
+
+def label_alat(nama: str, id_alat: str) -> str:
+    return f"{nama} [{id_alat}]"
+
+
+def id_dari_label(label: str) -> str:
+    cocok = RE_ID_ALAT.search(str(label))
+    return cocok.group(1) if cocok else ""
+
+
+def _bidang_kanonik(teks: str) -> str:
+    """'jaringan internet' -> 'Jaringan Internet' (sesuai nama di konten.BIDANG)."""
+    for nama in konten.BIDANG:
+        if nama.lower() == str(teks).strip().lower():
+            return nama
+    return str(teks).strip() or "Lainnya"
+
+
+def _kode_bidang(bidang: str) -> str:
+    info = konten.BIDANG.get(_bidang_kanonik(bidang))
+    return str(info.get("kode", "ALT")).upper() if info else "ALT"
+
+
+def buat_id_alat(bidang: str, id_ada) -> str:
+    """ID unik berikutnya untuk satu bidang: AUD-001, AUD-002, ... (nomor terbesar + 1)."""
+    kode = _kode_bidang(bidang)
+    pola = re.compile(re.escape(kode) + r"-(\d+)")
+    terbesar = 0
+    for i in id_ada:
+        cocok = pola.fullmatch(str(i).strip())
+        if cocok:
+            terbesar = max(terbesar, int(cocok.group(1)))
+    return f"{kode}-{terbesar + 1:03d}"
+
+
+def inventaris() -> pd.DataFrame:
+    """Baris inventaris yang sudah punya ID dan nama."""
+    df = baca(SHEET_INVENTARIS)
+    ada = (df["ID Alat"].str.strip() != "") & (df["Nama Alat"].str.strip() != "")
+    return df[ada].reset_index(drop=True)
+
+
+def peta_alat() -> dict:
+    """{id_alat: {...}} berurutan menurut bidang lalu ID. Dipakai untuk pilihan alat di semua form."""
+    urutan = {nama: i for i, nama in enumerate(konten.BIDANG)}
+    daftar = []
+    for _, r in inventaris().iterrows():
+        id_alat = r["ID Alat"].strip()
+        nama = r["Nama Alat"].strip()
+        daftar.append({
+            "id": id_alat,
+            "nama": nama,
+            "bidang": _bidang_kanonik(r["Bidang"]),
+            "seri": r["Seri Pabrik"].strip(),
+            "jumlah": max(_ke_int(r["Jumlah"], 1), 0),
+            "lokasi": r["Lokasi"].strip(),
+            "keterangan": r["Keterangan"].strip(),
+            "label": label_alat(nama, id_alat),
+        })
+    daftar.sort(key=lambda a: (urutan.get(a["bidang"], 99), a["id"]))
+    return {a["id"]: a for a in daftar}
+
+
+def hitung_dipinjam(df_peminjaman: pd.DataFrame) -> dict:
+    """{id_alat: jumlah unit yang sedang dipinjam}, dari peminjaman berstatus 'Dipinjam'."""
+    total = {}
+    for _, r in df_peminjaman[df_peminjaman["Status"] == "Dipinjam"].iterrows():
+        for label, jumlah in pecah_alat_detail(r["Alat"]):
+            id_alat = id_dari_label(label)
+            if id_alat:
+                total[id_alat] = total.get(id_alat, 0) + jumlah
+    return total
+
+
+def stok_tersedia(alat: dict, dipinjam: dict) -> int:
+    return max(alat["jumlah"] - dipinjam.get(alat["id"], 0), 0)
+
+
+def tabel_inventaris() -> pd.DataFrame:
+    """Tabel inventaris lengkap dengan kolom Dipinjam dan Tersedia."""
+    dipinjam = hitung_dipinjam(baca(SHEET_PEMINJAMAN))
+    baris = []
+    for a in peta_alat().values():
+        baris.append({
+            "ID Alat": a["id"], "Nama Alat": a["nama"], "Bidang": a["bidang"],
+            "Seri Pabrik": a["seri"], "Jumlah": a["jumlah"],
+            "Dipinjam": dipinjam.get(a["id"], 0), "Tersedia": stok_tersedia(a, dipinjam),
+            "Lokasi": a["lokasi"], "Keterangan": a["keterangan"],
+        })
+    return pd.DataFrame(baris, columns=KOLOM_TABEL_INVENTARIS)
+
+
+def tambah_alat(data: dict) -> str:
+    """Tambah satu alat dengan ID unik otomatis. Mengembalikan ID barunya."""
+    ws = _ws(SHEET_INVENTARIS)
+    id_baru = buat_id_alat(data.get("Bidang", ""), ws.col_values(1)[1:])
+    tambah_baris(SHEET_INVENTARIS, {**data, "ID Alat": id_baru})
+    return id_baru
+
+
+def hapus_baris(nama_sheet: str, id_baris: str) -> None:
+    ws = _ws(nama_sheet)
+    daftar_id = ws.col_values(1)
+    if id_baris not in daftar_id:
+        raise ValueError(f"ID {id_baris} tidak ditemukan.")
+    ws.delete_rows(daftar_id.index(id_baris) + 1)
+    baca.clear()
+
+
+def lengkapi_id_kosong() -> int:
+    """Beri ID otomatis pada baris inventaris yang punya nama tapi belum punya ID
+    (misalnya hasil tempel dari Excel). Mengembalikan jumlah baris yang diberi ID."""
+    ws = _ws(SHEET_INVENTARIS)
+    nilai = ws.get_all_values()
+    if len(nilai) < 2:
+        return 0
+    lebar = len(KOLOM[SHEET_INVENTARIS])
+    id_ada = [b[0].strip() for b in nilai[1:] if b and b[0].strip()]
+    kolom_id, dibuat = [], 0
+    for baris in nilai[1:]:
+        baris = list(baris) + [""] * (lebar - len(baris))
+        id_lama, nama = baris[0].strip(), baris[1].strip()
+        if id_lama or not nama:
+            kolom_id.append([id_lama])
+        else:
+            id_baru = buat_id_alat(baris[2], id_ada)
+            id_ada.append(id_baru)
+            kolom_id.append([id_baru])
+            dibuat += 1
+    if dibuat:
+        ws.update(values=kolom_id, range_name=f"A2:A{len(nilai)}", raw=True)
+        baca.clear()
+    return dibuat
+
+
+# ---------------------------------------------------------------------
 # Tampilan: foto, kartu anggota, gaya CSS
 # ---------------------------------------------------------------------
 def _warna_aman(warna: str) -> str:
@@ -323,17 +481,17 @@ h1, h2, h3 { font-family: 'Bricolage Grotesque', 'Trebuchet MS', system-ui, sans
 .kr-k b { display: block; margin-bottom: .15rem; }
 .kr-k span { color: #475467; font-size: .95rem; line-height: 1.5; }
 .kr-pimpinan { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }
-.kr-orang { background: #fff; color: #000000; border: 1px solid #000000; border-radius: 10px; padding: .8rem 1.3rem; min-width: 230px; text-align: center; }
+.kr-orang { background: #fff; border: 1px solid #D5DBE4; border-radius: 10px; padding: .8rem 1.3rem; min-width: 230px; text-align: center; }
 .kr-orang small { display: block; color: #667085; }
 .kr-garis { width: 2px; height: 24px; background: #98A2B3; margin: 0 auto; }
 .kr-bidang-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .8rem; }
 .kr-bidang { background: #fff; border: 1px solid #D5DBE4; border-top: 6px solid var(--w); border-radius: 10px; padding: .9rem 1rem; }
-.kr-bidang .judul { font-weight: 700; font-size: 1.05rem; margin-bottom: .35rem; color: #000000;}
+.kr-bidang .judul { font-weight: 700; font-size: 1.05rem; margin-bottom: .35rem; }
 .kr-bidang p { margin: .1rem 0; font-size: .92rem; color: #344054; }
 .kr-anggota-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: .8rem; margin-bottom: 1.2rem; }
 .kr-anggota { display: flex; gap: .95rem; background: #fff; border: 1px solid #D5DBE4; border-left: 6px solid var(--w); border-radius: 10px; padding: .95rem 1rem; }
 .kr-avatar { flex: 0 0 64px; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; background: var(--w); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.3rem; }
-.kr-anggota .nama { font-weight: 700; line-height: 1.25; color: #000000; }
+.kr-anggota .nama { font-weight: 700; line-height: 1.25; }
 .kr-anggota .jabatan { color: #475467; font-size: .9rem; margin-bottom: .3rem; }
 .kr-anggota .tentang { font-size: .92rem; color: #344054; line-height: 1.5; }
 .kr-catatan { color: #667085; font-size: .85rem; margin-top: 2rem; }
