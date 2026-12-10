@@ -3,17 +3,19 @@ import streamlit as st
 
 import konten
 from bantu import (
-    SHEET_KERUSAKAN, baca, bidang_dari_alat, buat_id, coba, fmt_waktu,
-    pastikan_koneksi, riwayat_boleh_tampil, sekarang, semua_alat,
-    tambah_baris, tampilkan_tabel,
+    SHEET_KERUSAKAN, baca, buat_id, coba, fmt_waktu, pastikan_koneksi,
+    peta_alat, riwayat_boleh_tampil, sekarang, tambah_baris, tampilkan_tabel,
 )
 
 pastikan_koneksi()
 
 LAINNYA = "Lainnya (tulis namanya di bawah)"
+peta = peta_alat()  # daftar alat dari tab Inventaris di Google Sheet
 
 st.title("Checklist Kerusakan Alat")
 st.write("Menemukan alat yang rusak saat pengecekan? Isi form ini supaya tim bisa menindaklanjuti.")
+if not peta:
+    st.info("Inventaris alat belum diisi admin. Untuk sementara pilih Lainnya dan tulis nama alatnya.")
 
 # Penghitung ini dinaikkan setelah laporan terkirim, supaya isian form kembali kosong.
 if "kunci_kerusakan" not in st.session_state:
@@ -30,11 +32,15 @@ with kiri:
     with st.form(f"form_kerusakan_{k}"):
         pelapor = st.text_input("Nama pelapor", key=f"kr_pelapor_{k}")
         alat = st.selectbox(
-            "Alat yang rusak", semua_alat() + [LAINNYA],
+            "Alat yang rusak", list(peta) + [LAINNYA],
+            format_func=lambda x: LAINNYA if x == LAINNYA else peta[x]["label"],
             index=None, placeholder="Pilih alat", key=f"kr_alat_{k}",
         )
         alat_lain = st.text_input("Nama alat (isi hanya jika memilih Lainnya)", key=f"kr_lain_{k}")
-        lokasi = st.text_input("Lokasi alat", placeholder="Contoh: ruang kontrol", key=f"kr_lokasi_{k}")
+        lokasi = st.text_input(
+            "Lokasi alat", placeholder="Kosongkan jika sama dengan lokasi di inventaris",
+            key=f"kr_lokasi_{k}",
+        )
         kondisi = st.radio("Kondisi alat", konten.KONDISI_RUSAK, horizontal=True, key=f"kr_kondisi_{k}")
         urgensi = st.radio("Seberapa mendesak?", konten.URGENSI, key=f"kr_urgensi_{k}")
         deskripsi = st.text_area("Apa yang rusak? Ceritakan singkat", key=f"kr_desk_{k}")
@@ -42,13 +48,22 @@ with kiri:
         kirim = st.form_submit_button("Kirim laporan", type="primary")
 
     if kirim:
-        nama_alat = alat_lain.strip() if alat == LAINNYA else (alat or "")
+        dari_inventaris = alat in peta
+        if dari_inventaris:
+            nama_alat = peta[alat]["label"]
+            bidang_alat = peta[alat]["bidang"]
+            lokasi_final = lokasi.strip() or peta[alat]["lokasi"]
+        else:
+            nama_alat = alat_lain.strip() if alat == LAINNYA else ""
+            bidang_alat = "Lainnya"
+            lokasi_final = lokasi.strip()
+
         masalah = []
         if not pelapor.strip():
             masalah.append("Nama pelapor wajib diisi.")
         if not nama_alat:
             masalah.append("Pilih alat yang rusak. Jika memilih Lainnya, tulis nama alatnya.")
-        if not lokasi.strip():
+        if not lokasi_final:
             masalah.append("Lokasi alat wajib diisi.")
         if not deskripsi.strip():
             masalah.append("Ceritakan singkat apa yang rusak.")
@@ -62,9 +77,9 @@ with kiri:
                 "ID": id_laporan,
                 "Waktu Lapor": fmt_waktu(sekarang()),
                 "Pelapor": pelapor.strip()[:100],
-                "Bidang": bidang_dari_alat(nama_alat),
+                "Bidang": bidang_alat,
                 "Alat": nama_alat[:150],
-                "Lokasi": lokasi.strip()[:150],
+                "Lokasi": lokasi_final[:150],
                 "Kondisi": kondisi,
                 "Urgensi": urgensi,
                 "Deskripsi": deskripsi.strip()[:1000],
