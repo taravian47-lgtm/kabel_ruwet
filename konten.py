@@ -88,21 +88,25 @@ BIDANG = {
     "Audio": {
         "ikon": "🎚️",
         "warna": "#D83A3F",
+        "kode": "AUD",
         "deskripsi": "Sound system, mikrofon, mixer, dan kabel audio.",
     },
     "Jaringan Internet": {
         "ikon": "🌐",
         "warna": "#2563EB",
+        "kode": "NET",
         "deskripsi": "Router, access point, dan kabel jaringan.",
     },
     "Listrik": {
         "ikon": "⚡",
         "warna": "#D99A00",
+        "kode": "LIS",
         "deskripsi": "Instalasi listrik, stabilizer, dan kabel roll.",
     },
     "Jaringan Video": {
         "ikon": "🎥",
         "warna": "#12936F",
+        "kode": "VID",
         "deskripsi": "Kamera, switcher, proyektor, dan kabel video.",
     },
 }
@@ -206,5 +210,6 @@ KONDISI_KEMBALI = ["Baik semua", "Ada yang bermasalah"]
 # =====================================================================
 # True  = tabel riwayat laporan & peminjaman terlihat oleh siapa saja yang membuka website
 # False = tabel hanya terlihat oleh admin (nomor kontak peminjam TIDAK pernah ditampilkan publik)
+TAMPILKAN_INVENTARIS_PUBLIK = True
 TAMPILKAN_RIWAYAT_PUBLIK = True
 JUMLAH_BARIS_RIWAYAT = 15
