@@ -58,7 +58,7 @@ st.markdown(f'<div class="kr-kegiatan">{baris}</div>', unsafe_allow_html=True)
 st.subheader("Struktur Tim")
 pimpinan = "".join(
     f'<div class="kr-orang"><b>{esc(o["nama"])}</b><small>{esc(o["jabatan"])}</small></div>'
-    for o in (konten.PEMBINA, konten.KETUA)
+    for o in (konten.KETUA)
 )
 kartu_bidang = "".join(
     f'<div class="kr-bidang" style="--w:{esc(b["warna"])}">'
