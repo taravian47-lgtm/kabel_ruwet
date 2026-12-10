@@ -78,7 +78,6 @@ KEGIATAN = [
 # Koordinator tiap bidang diambil OTOMATIS dari daftar ANGGOTA (Bagian 5):
 # anggota dengan jabatan yang diawali kata "Koordinator".
 # =====================================================================
-PEMBINA = {"nama": "[Nama Pembina / Romo]", "jabatan": "Pembina"}
 KETUA = {"nama": "Alexander Bram Hendrawan", "jabatan": "Ketua Tim Multimedia"}
 
 # Jangan ubah nama bidang kalau tidak perlu: nama di sini harus sama persis
@@ -136,7 +135,7 @@ ANGGOTA = [
      "tentang": "[Satu kalimat tentang diri Anda.]", "foto": ""},
 
     # ---- Listrik ----
-    {"nama": "Dims sangar", "bidang": "Listrik", "jabatan": "Koordinator",
+    {"nama": "Gregorius Dimas Cahyo Saputro", "bidang": "Listrik", "jabatan": "Koordinator",
      "tentang": "[Satu kalimat tentang diri Anda.]", "foto": ""},
     {"nama": "Nama Anggota Listrik 1", "bidang": "Listrik", "jabatan": "Anggota",
      "tentang": "[Satu kalimat tentang diri Anda.]", "foto": ""},
@@ -144,7 +143,7 @@ ANGGOTA = [
      "tentang": "[Satu kalimat tentang diri Anda.]", "foto": ""},
 
     # ---- Jaringan Video ----
-    {"nama": "Dita Wati", "bidang": "Jaringan Video", "jabatan": "Koordinator",
+    {"nama": "Benedikta Widyasih Surya Dewi", "bidang": "Jaringan Video", "jabatan": "Koordinator",
      "tentang": "[Satu kalimat tentang diri Anda.]", "foto": ""},
     {"nama": "Nama Anggota Video 1", "bidang": "Jaringan Video", "jabatan": "Anggota",
      "tentang": "[Satu kalimat tentang diri Anda.]", "foto": ""},
