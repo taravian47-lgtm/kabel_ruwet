@@ -328,7 +328,7 @@ h1, h2, h3 { font-family: 'Bricolage Grotesque', 'Trebuchet MS', system-ui, sans
 .kr-garis { width: 2px; height: 24px; background: #98A2B3; margin: 0 auto; }
 .kr-bidang-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .8rem; }
 .kr-bidang { background: #fff; border: 1px solid #D5DBE4; border-top: 6px solid var(--w); border-radius: 10px; padding: .9rem 1rem; }
-.kr-bidang .judul { font-weight: 700; font-size: 1.05rem; margin-bottom: .35rem; }
+.kr-bidang .judul { font-weight: 700; font-size: 1.05rem; margin-bottom: .35rem; color: #000000;}
 .kr-bidang p { margin: .1rem 0; font-size: .92rem; color: #344054; }
 .kr-anggota-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: .8rem; margin-bottom: 1.2rem; }
 .kr-anggota { display: flex; gap: .95rem; background: #fff; border: 1px solid #D5DBE4; border-left: 6px solid var(--w); border-radius: 10px; padding: .95rem 1rem; }
