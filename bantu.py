@@ -333,7 +333,7 @@ h1, h2, h3 { font-family: 'Bricolage Grotesque', 'Trebuchet MS', system-ui, sans
 .kr-anggota-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: .8rem; margin-bottom: 1.2rem; }
 .kr-anggota { display: flex; gap: .95rem; background: #fff; border: 1px solid #D5DBE4; border-left: 6px solid var(--w); border-radius: 10px; padding: .95rem 1rem; }
 .kr-avatar { flex: 0 0 64px; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; background: var(--w); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.3rem; }
-.kr-anggota .nama { font-weight: 700; line-height: 1.25; }
+.kr-anggota .nama { font-weight: 700; line-height: 1.25; color: #000000; }
 .kr-anggota .jabatan { color: #475467; font-size: .9rem; margin-bottom: .3rem; }
 .kr-anggota .tentang { font-size: .92rem; color: #344054; line-height: 1.5; }
 .kr-catatan { color: #667085; font-size: .85rem; margin-top: 2rem; }
