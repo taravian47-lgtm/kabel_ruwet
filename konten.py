@@ -78,6 +78,8 @@ KEGIATAN = [
 # Koordinator tiap bidang diambil OTOMATIS dari daftar ANGGOTA (Bagian 5):
 # anggota dengan jabatan yang diawali kata "Koordinator".
 # =====================================================================
+
+PEMBINA = {"nama": "Paus leo XIV", "jabatan": "Petinggi gereja"}
 KETUA = {"nama": "Alexander Bram Hendrawan", "jabatan": "Ketua Tim Multimedia"}
 
 # Jangan ubah nama bidang kalau tidak perlu: nama di sini harus sama persis
