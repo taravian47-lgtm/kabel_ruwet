@@ -15,29 +15,29 @@ Aturan menyunting (penting):
 # =====================================================================
 NAMA_SITUS = "Kabel Ruwet"
 IKON = "🔌"
-TAGLINE = "Kabelnya boleh ruwet, pelayanannya harus rapi."
+TAGLINE = "Connectivitas Tanpa Batas."
 NAMA_GEREJA = "Gereja Katolik St. Paulus Miki Salatiga"
 NAMA_TIM = "Tim Multimedia"
 TENTANG = (
-    "[Tuliskan 2-3 kalimat tentang tim multimedia: siapa kami, "
-    "sejak kapan berdiri, dan apa yang kami layani.]"
+    "Tim Multimedia bergerak dalam bidan Audio Visual, Web Site, Kelistrikan, Jaringan Internet"
+    "Mengembangkan kreatifitas anak muda dalam mengembangkan kemampuan diri dan menjadi dampak bagi orang sekitar"
 )
 
 # =====================================================================
 # BAGIAN 2 - VISI, MISI, TUJUAN
 # =====================================================================
-VISI = "[Tuliskan visi multimedia di sini.]"
+VISI = "Menjadikan Tim Pelayanan Multimedia sebagai ruang kreatif yang ramah, inklusif, dan suportif bagi Orang Muda Katolik untuk mengekspresikan diri, bertumbuh dalam iman, serta mengembangkan talenta demi kemuliaan Tuhan dan pelayanan umat."
 
 MISI = [
-    "[Misi 1 - tuliskan di sini.]",
-    "[Misi 2 - tuliskan di sini.]",
-    "[Misi 3 - tuliskan di sini.]",
+    "Membangun Komunitas yang Ramah dan Suportif",
+    "Mengembangkan Talenta dan Kompetensi Teknis",
+    "Mengembangkan Potensi Orang Muda Katolik",
 ]
 
 TUJUAN = [
-    "[Tujuan 1 - tuliskan di sini.]",
-    "[Tujuan 2 - tuliskan di sini.]",
-    "[Tujuan 3 - tuliskan di sini.]",
+    "Menjadi wadah penyaluran minat dan bakat kreatif agar terarah pada kegiatan positif di lingkungan Gereja.",
+    "Mendukung kelancaran perayaan Ekaristi dan berbagai acara paroki.",
+    "Meningkatkan keahlian teknis produksi multimedia, melalui pengalaman terjun langsung di lapangan.",
 ]
 
 # =====================================================================
@@ -48,28 +48,28 @@ TUJUAN = [
 KEGIATAN = [
     {
         "ikon": "🎚️",
-        "judul": "Mengatur suara",
+        "judul": "Pemeliharaan audio system",
         "isi": "Menyiapkan dan mengoperasikan sound system saat Misa dan kegiatan gereja.",
     },
     {
         "ikon": "🌐",
-        "judul": "Menjaga jaringan internet",
-        "isi": "Memastikan koneksi internet stabil untuk kebutuhan live streaming dan administrasi.",
+        "judul": "Pemeliharaan jaringan internet dan web site",
+        "isi": "Memastikan koneksi internet stabil untuk kebutuhan live streaming dan administrasi. Develop web site gereja",
     },
     {
         "ikon": "⚡",
-        "judul": "Mengurus kelistrikan multimedia",
-        "isi": "Menata instalasi listrik peralatan agar aman dan tidak ruwet.",
+        "judul": "Pemeliharaan kelistrikan multimedia",
+        "isi": "Menata instalasi listrik peralatan supaya safety",
     },
     {
         "ikon": "🎥",
-        "judul": "Mengelola video dan siaran",
-        "isi": "Mengoperasikan kamera, switcher, dan proyektor untuk siaran dan dokumentasi.",
+        "judul": "Mengelola video dan siaran live streaming",
+        "isi": "Pemeliharaan kamera, switcher, dan proyektor untuk siaran dan dokumentasi.",
     },
     {
         "ikon": "📦",
         "judul": "Merawat dan mendata alat",
-        "isi": "[Mengecek kondisi alat, mencatat kerusakan, dan mengatur peminjaman alat.",
+        "isi": "Mengecek kondisi alat, mencatat kerusakan, dan mengatur peminjaman alat.",
     },
 ]
 
@@ -123,23 +123,23 @@ ANGGOTA = [
     # ---- Audio ----
     {"nama": "Guruh viantara Putra", "bidang": "Audio", "jabatan": "Koordinator",
      "tentang": "[Satu kalimat tentang diri Anda.]", "foto": ""},
-    {"nama": "Nama Anggota Audio 1", "bidang": "Audio", "jabatan": "Anggota",
+    {"nama": "Alexander Bram Hendrawan", "bidang": "Audio", "jabatan": "Anggota",
      "tentang": "[Satu kalimat tentang diri Anda.]", "foto": ""},
     {"nama": "Nama Anggota Audio 2", "bidang": "Audio", "jabatan": "Anggota",
      "tentang": "[Satu kalimat tentang diri Anda.]", "foto": ""},
 
     # ---- Jaringan Internet ----
-    {"nama": "Franciscus Aldy Nugroho", "bidang": "Jaringan Internet", "jabatan": "Koordinator",
+    {"nama": "Fransiskus Asisi Aldi Nugroho", "bidang": "Jaringan Internet", "jabatan": "Koordinator",
      "tentang": "[Satu kalimat tentang diri Anda.]", "foto": ""},
-    {"nama": "Nama Anggota Internet 1", "bidang": "Jaringan Internet", "jabatan": "Anggota",
+    {"nama": "Cornellius Galuh Trisetyo", "bidang": "Jaringan Internet", "jabatan": "Anggota",
      "tentang": "[Satu kalimat tentang diri Anda.]", "foto": ""},
-    {"nama": "Nama Anggota Internet 2", "bidang": "Jaringan Internet", "jabatan": "Anggota",
+    {"nama": "Ferdinand Putra Nugroho", "bidang": "Jaringan Internet", "jabatan": "Anggota",
      "tentang": "[Satu kalimat tentang diri Anda.]", "foto": ""},
 
     # ---- Listrik ----
     {"nama": "Gregorius Dimas Cahyo Saputro", "bidang": "Listrik", "jabatan": "Koordinator",
      "tentang": "[Satu kalimat tentang diri Anda.]", "foto": ""},
-    {"nama": "Nama Anggota Listrik 1", "bidang": "Listrik", "jabatan": "Anggota",
+    {"nama": "Agustinus Marcellino Kurnia Adi Pratama", "bidang": "Listrik", "jabatan": "Anggota",
      "tentang": "[Satu kalimat tentang diri Anda.]", "foto": ""},
     {"nama": "Nama Anggota Listrik 2", "bidang": "Listrik", "jabatan": "Anggota",
      "tentang": "[Satu kalimat tentang diri Anda.]", "foto": ""},
@@ -162,7 +162,8 @@ ANGGOTA = [
 # =====================================================================
 INVENTARIS = {
     "Audio": [
-        "Mixer Digital",
+        "Mixer Soundcraft",
+        "Mixer Mackie",
         "Mic Wireless 01",
         "Mic Wireless 02",
         "Mic Kabel 01",
