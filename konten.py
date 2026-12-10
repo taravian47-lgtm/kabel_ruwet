@@ -49,27 +49,27 @@ KEGIATAN = [
     {
         "ikon": "🎚️",
         "judul": "Mengatur suara",
-        "isi": "[Contoh] Menyiapkan dan mengoperasikan sound system saat Misa dan kegiatan gereja.",
+        "isi": "Menyiapkan dan mengoperasikan sound system saat Misa dan kegiatan gereja.",
     },
     {
         "ikon": "🌐",
         "judul": "Menjaga jaringan internet",
-        "isi": "[Contoh] Memastikan koneksi internet stabil untuk kebutuhan live streaming dan administrasi.",
+        "isi": "Memastikan koneksi internet stabil untuk kebutuhan live streaming dan administrasi.",
     },
     {
         "ikon": "⚡",
         "judul": "Mengurus kelistrikan multimedia",
-        "isi": "[Contoh] Menata instalasi listrik peralatan agar aman dan tidak ruwet.",
+        "isi": "Menata instalasi listrik peralatan agar aman dan tidak ruwet.",
     },
     {
         "ikon": "🎥",
         "judul": "Mengelola video dan siaran",
-        "isi": "[Contoh] Mengoperasikan kamera, switcher, dan proyektor untuk siaran dan dokumentasi.",
+        "isi": "Mengoperasikan kamera, switcher, dan proyektor untuk siaran dan dokumentasi.",
     },
     {
         "ikon": "📦",
         "judul": "Merawat dan mendata alat",
-        "isi": "[Contoh] Mengecek kondisi alat, mencatat kerusakan, dan mengatur peminjaman alat.",
+        "isi": "[Mengecek kondisi alat, mencatat kerusakan, dan mengatur peminjaman alat.",
     },
 ]
 
@@ -88,22 +88,22 @@ BIDANG = {
     "Audio": {
         "ikon": "🎚️",
         "warna": "#D83A3F",
-        "deskripsi": "[Contoh] Sound system, mikrofon, mixer, dan kabel audio.",
+        "deskripsi": "Sound system, mikrofon, mixer, dan kabel audio.",
     },
     "Jaringan Internet": {
         "ikon": "🌐",
         "warna": "#2563EB",
-        "deskripsi": "[Contoh] Router, access point, dan kabel jaringan.",
+        "deskripsi": "Router, access point, dan kabel jaringan.",
     },
     "Listrik": {
         "ikon": "⚡",
         "warna": "#D99A00",
-        "deskripsi": "[Contoh] Instalasi listrik, stabilizer, dan kabel roll.",
+        "deskripsi": "Instalasi listrik, stabilizer, dan kabel roll.",
     },
     "Jaringan Video": {
         "ikon": "🎥",
         "warna": "#12936F",
-        "deskripsi": "[Contoh] Kamera, switcher, proyektor, dan kabel video.",
+        "deskripsi": "Kamera, switcher, proyektor, dan kabel video.",
     },
 }
 
