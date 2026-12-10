@@ -21,12 +21,14 @@ st.markdown(f'<div class="kr-teks">{esc(konten.TENTANG)}</div>', unsafe_allow_ht
 
 # ---- Pintasan ----
 st.write("")
-k1, k2, k3 = st.columns(3)
+k1, k2, k3, k4 = st.columns(4)
 with k1:
     st.page_link("halaman/profil.py", label="Lihat profil anggota", icon="👥")
 with k2:
-    st.page_link("halaman/kerusakan.py", label="Laporkan alat rusak", icon="🛠️")
+    st.page_link("halaman/inventaris.py", label="Lihat inventaris alat", icon="🗃️")
 with k3:
+    st.page_link("halaman/kerusakan.py", label="Laporkan alat rusak", icon="🛠️")
+with k4:
     st.page_link("halaman/peminjaman.py", label="Pinjam atau kembalikan alat", icon="📦")
 
 # ---- Visi & Misi ----
