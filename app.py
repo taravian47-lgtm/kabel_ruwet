@@ -21,6 +21,7 @@ halaman = st.navigation(
         st.Page("halaman/profil.py", title="Profil Anggota", icon="👥"),
         st.Page("halaman/kerusakan.py", title="Checklist Kerusakan", icon="🛠️"),
         st.Page("halaman/peminjaman.py", title="Peminjaman Alat", icon="📦"),
+        st.Page("halaman/inventaris.py", title="Inventaris Alat", icon="🗃️"),
         st.Page("halaman/admin.py", title="Admin", icon="🔐"),
     ]
 )
