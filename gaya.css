@@ -1,0 +1,246 @@
+/* =====================================================================
+   gaya.css  -  Tampilan "kaca" (glass) bernuansa putih, terinspirasi macOS.
+   Pegangan cepat:
+     --kaca-bg     warna kaca (gradasi putih ke transparan)
+     --kaca-timbul bayangan yang membuat panel tampak timbul
+     --biru        warna aksen tombol utama
+   ===================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --ink: #0F1B2D;
+  --abu: #475467;
+  --abu-muda: #667085;
+  --biru: #0A84FF;
+  --font-mac: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --kaca-bg: linear-gradient(135deg, rgba(255,255,255,.84) 0%, rgba(255,255,255,.54) 55%, rgba(255,255,255,.30) 100%);
+  --kaca-bg-tipis: linear-gradient(135deg, rgba(255,255,255,.66) 0%, rgba(255,255,255,.36) 100%);
+  --kaca-blur: blur(20px) saturate(170%);
+  --kaca-garis: 1px solid rgba(255,255,255,.88);
+  --kaca-timbul: 0 14px 34px rgba(35,55,110,.12), 0 2px 8px rgba(35,55,110,.06),
+                 inset 0 1.5px 0 rgba(255,255,255,.95), inset 0 -1.5px 3px rgba(120,140,190,.16);
+  --kaca-timbul-kecil: 0 6px 16px rgba(35,55,110,.10), 0 1px 3px rgba(35,55,110,.08),
+                       inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 2px rgba(120,140,190,.14);
+  --lekuk: inset 0 1.5px 3px rgba(35,55,110,.14), inset 0 0 0 1px rgba(255,255,255,.4);
+}
+
+/* ---------- Latar: bidang warna lembut di belakang kaca ---------- */
+[data-testid="stApp"] {
+  background:
+    radial-gradient(900px 520px at 6% -6%, rgba(120,170,255,.40), transparent 62%),
+    radial-gradient(800px 520px at 102% 2%, rgba(196,166,255,.32), transparent 62%),
+    radial-gradient(900px 620px at 90% 108%, rgba(120,226,200,.30), transparent 62%),
+    radial-gradient(760px 520px at -4% 104%, rgba(255,192,162,.30), transparent 62%),
+    linear-gradient(180deg, #F8FAFE 0%, #EDF1F9 100%);
+  background-attachment: fixed;
+  color: var(--ink);
+}
+[data-testid="stHeader"] {
+  background: rgba(255,255,255,.35);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+[data-testid="stMainBlockContainer"], .block-container {
+  max-width: 1180px; margin-left: auto; margin-right: auto;
+}
+
+/* ---------- Huruf ---------- */
+h1, h2, h3, h4, p, label, button, input, textarea,
+[data-testid="stMarkdownContainer"], [data-testid="stMetricValue"], [data-testid="stMetricLabel"] {
+  font-family: var(--font-mac) !important;
+}
+h1, h2, h3 { color: var(--ink); letter-spacing: -0.02em; font-weight: 700; }
+h1 { font-weight: 800; }
+
+/* ---------- Sidebar ---------- */
+[data-testid="stSidebar"] {
+  background: linear-gradient(180deg, rgba(255,255,255,.66), rgba(255,255,255,.34));
+  -webkit-backdrop-filter: var(--kaca-blur);
+  backdrop-filter: var(--kaca-blur);
+  border-right: var(--kaca-garis);
+  box-shadow: 6px 0 30px rgba(35,55,110,.06);
+}
+[data-testid="stSidebar"] > div:first-child { background: transparent; }
+[data-testid="stSidebarNav"] a, [data-testid="stSidebarNavLink"] {
+  border-radius: 12px; margin: 2px 6px; transition: background .15s ease, box-shadow .15s ease;
+}
+[data-testid="stSidebarNav"] a:hover, [data-testid="stSidebarNavLink"]:hover { background: rgba(255,255,255,.6); }
+[data-testid="stSidebarNav"] a[aria-current="page"], [data-testid="stSidebarNavLink"][aria-current="page"] {
+  background: var(--kaca-bg); box-shadow: var(--kaca-timbul-kecil); border: var(--kaca-garis);
+}
+
+/* ---------- Form, metrik, expander, notifikasi, tabel ---------- */
+[data-testid="stForm"] {
+  background: var(--kaca-bg); -webkit-backdrop-filter: var(--kaca-blur); backdrop-filter: var(--kaca-blur);
+  border: var(--kaca-garis); border-radius: 24px; box-shadow: var(--kaca-timbul); padding: 1.4rem 1.5rem;
+}
+[data-testid="stMetric"] {
+  background: var(--kaca-bg); -webkit-backdrop-filter: var(--kaca-blur); backdrop-filter: var(--kaca-blur);
+  border: var(--kaca-garis); border-radius: 20px; box-shadow: var(--kaca-timbul-kecil); padding: .9rem 1.1rem;
+}
+[data-testid="stMetricLabel"] { color: var(--abu-muda); }
+[data-testid="stExpander"] {
+  background: var(--kaca-bg-tipis); -webkit-backdrop-filter: var(--kaca-blur); backdrop-filter: var(--kaca-blur);
+  border: var(--kaca-garis); border-radius: 18px; box-shadow: var(--kaca-timbul-kecil);
+}
+[data-testid="stAlert"] {
+  border-radius: 18px; border: var(--kaca-garis); box-shadow: var(--kaca-timbul-kecil);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+[data-testid="stDataFrame"] {
+  border-radius: 18px; overflow: hidden; border: var(--kaca-garis); box-shadow: var(--kaca-timbul-kecil);
+}
+
+/* ---------- Tab seperti segmented control macOS ---------- */
+[data-baseweb="tab-list"] {
+  background: rgba(255,255,255,.5); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border: var(--kaca-garis); border-radius: 16px; padding: 4px; gap: 2px;
+  box-shadow: var(--lekuk); width: fit-content; max-width: 100%;
+}
+[data-baseweb="tab-highlight"], [data-baseweb="tab-border"] { display: none !important; }
+button[data-baseweb="tab"] { border-radius: 12px; padding: .4rem 1rem; background: transparent; }
+button[data-baseweb="tab"][aria-selected="true"] {
+  background: linear-gradient(180deg, #FFFFFF, #F1F5FC); box-shadow: var(--kaca-timbul-kecil);
+}
+
+/* ---------- Tombol: kapsul timbul ---------- */
+button[data-testid^="stBaseButton"], [data-testid="stDownloadButton"] button, [data-testid="stFormSubmitButton"] button {
+  border-radius: 14px; border: var(--kaca-garis); color: var(--ink); font-weight: 600;
+  background: linear-gradient(180deg, rgba(255,255,255,.98), rgba(236,241,250,.86));
+  box-shadow: 0 1px 2px rgba(20,35,70,.14), 0 8px 16px rgba(20,35,70,.08), inset 0 1px 0 #fff;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+button[data-testid^="stBaseButton"]:hover, [data-testid="stDownloadButton"] button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(20,35,70,.14), 0 12px 22px rgba(20,35,70,.12), inset 0 1px 0 #fff;
+}
+button[data-testid^="stBaseButton"]:active, [data-testid="stDownloadButton"] button:active {
+  transform: translateY(0); box-shadow: var(--lekuk);
+}
+button[data-testid="stBaseButton-primary"], button[data-testid="stBaseButton-primaryFormSubmit"],
+button[kind="primary"], button[kind="primaryFormSubmit"] {
+  color: #fff; border: 1px solid rgba(255,255,255,.4);
+  background: linear-gradient(180deg, #5DAAFF 0%, var(--biru) 100%);
+  box-shadow: 0 8px 20px rgba(10,132,255,.35), inset 0 1px 0 rgba(255,255,255,.6), inset 0 -2px 4px rgba(0,60,160,.25);
+}
+button[data-testid="stBaseButton-primary"] p, button[data-testid="stBaseButton-primaryFormSubmit"] p,
+button[kind="primary"] p, button[kind="primaryFormSubmit"] p { color: #fff; }
+
+/* ---------- Kolom isian: cekung seperti kaca yang dipahat ---------- */
+div[data-baseweb="input"], div[data-baseweb="base-input"], div[data-baseweb="textarea"],
+div[data-baseweb="select"] > div {
+  background: rgba(255,255,255,.72) !important; border-radius: 12px !important;
+  border: 1px solid rgba(255,255,255,.95) !important; box-shadow: var(--lekuk);
+}
+div[data-baseweb="input"] input, div[data-baseweb="textarea"] textarea { background: transparent !important; }
+div[data-baseweb="input"]:focus-within, div[data-baseweb="textarea"]:focus-within,
+div[data-baseweb="select"] > div:focus-within {
+  box-shadow: var(--lekuk), 0 0 0 3px rgba(10,132,255,.28);
+}
+
+/* ---------- Tautan halaman (page_link) ---------- */
+[data-testid="stPageLink-NavLink"] {
+  background: var(--kaca-bg); border: var(--kaca-garis); border-radius: 16px; box-shadow: var(--kaca-timbul-kecil);
+  -webkit-backdrop-filter: var(--kaca-blur); backdrop-filter: var(--kaca-blur);
+}
+[data-testid="stPageLink-NavLink"]:hover { background: rgba(255,255,255,.92); }
+
+/* =====================================================================
+   Komponen buatan sendiri (Beranda, Profil)
+   ===================================================================== */
+.kr-hero {
+  position: relative; overflow: hidden; border-radius: 30px; padding: 2.9rem 2.2rem 6.6rem; margin-bottom: 1.6rem;
+  color: var(--ink); background: var(--kaca-bg); border: var(--kaca-garis);
+  -webkit-backdrop-filter: blur(26px) saturate(180%); backdrop-filter: blur(26px) saturate(180%);
+  box-shadow: 0 26px 60px rgba(35,55,110,.16), 0 4px 12px rgba(35,55,110,.06),
+              inset 0 2px 0 rgba(255,255,255,1), inset 0 -2px 8px rgba(130,150,200,.14);
+}
+.kr-hero::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(620px 200px at 14% -12%, rgba(255,255,255,.95), transparent 70%);
+}
+.kr-hero > * { position: relative; }
+.kr-hero h1 {
+  font-size: clamp(2.7rem, 7vw, 4.5rem) !important; line-height: 1 !important; margin: 0 0 .7rem !important;
+  padding: 0 !important; font-weight: 800 !important; color: var(--ink) !important; letter-spacing: -0.035em !important;
+}
+.kr-hero .kr-tag { font-size: 1.2rem; color: #344054; max-width: 34rem; line-height: 1.45; }
+.kr-hero .kr-gereja { margin-top: .9rem; color: var(--abu-muda); font-size: .98rem; }
+.kr-legend { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.2rem; }
+.kr-legend span {
+  display: inline-flex; align-items: center; gap: .45rem; font-size: .88rem; color: #344054; font-weight: 500;
+  background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(240,244,251,.7)); padding: .28rem .8rem; border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.95); box-shadow: 0 1px 2px rgba(20,35,70,.12), inset 0 1px 0 #fff;
+}
+.kr-legend i { width: .7rem; height: .7rem; border-radius: 50%; display: inline-block; box-shadow: inset 0 -1px 2px rgba(0,0,0,.25), 0 1px 2px rgba(0,0,0,.15); }
+.kr-hero::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 72px; pointer-events: none;
+  background-image: url("__ANYAMAN__"); background-repeat: repeat-x; background-size: 240px 72px;
+  filter: drop-shadow(0 3px 4px rgba(30,50,100,.22));
+}
+
+.kr-teks, .kr-daftar, .kr-k, .kr-orang, .kr-bidang, .kr-anggota {
+  background: var(--kaca-bg); border: var(--kaca-garis); border-radius: 20px; box-shadow: var(--kaca-timbul-kecil);
+  -webkit-backdrop-filter: var(--kaca-blur); backdrop-filter: var(--kaca-blur);
+}
+.kr-teks { max-width: 62ch; line-height: 1.65; font-size: 1.05rem; padding: 1.1rem 1.3rem; margin: 0; }
+.kr-daftar { max-width: 62ch; line-height: 1.6; padding: 1.1rem 1.3rem 1.1rem 2.5rem; margin: 0; }
+.kr-daftar li { margin-bottom: .45rem; }
+.kr-daftar li:last-child { margin-bottom: 0; }
+
+.kr-kegiatan { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: .8rem; }
+.kr-k { display: flex; gap: .95rem; padding: 1rem 1.1rem; align-items: flex-start; }
+.kr-k .ik {
+  flex: 0 0 46px; width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; font-size: 1.5rem;
+  background: linear-gradient(160deg, #FFFFFF, #E6EDFA); border: 1px solid rgba(255,255,255,.95);
+  box-shadow: 0 4px 10px rgba(20,35,70,.14), inset 0 1px 0 #fff, inset 0 -2px 3px rgba(120,140,190,.18);
+}
+.kr-k b { display: block; margin-bottom: .15rem; }
+.kr-k span { color: var(--abu); font-size: .95rem; line-height: 1.5; }
+
+.kr-pimpinan { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }
+.kr-orang { padding: .85rem 1.4rem; min-width: 230px; text-align: center; }
+.kr-orang small { display: block; color: var(--abu-muda); }
+.kr-garis { width: 3px; height: 24px; margin: 0 auto; border-radius: 3px; background: linear-gradient(180deg, rgba(120,140,190,.5), rgba(120,140,190,.15)); }
+.kr-bidang-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .8rem; }
+.kr-bidang { position: relative; padding: 1.2rem 1.1rem 1rem; }
+.kr-bidang::before {
+  content: ""; position: absolute; left: 18px; right: 18px; top: 0; height: 5px; border-radius: 0 0 6px 6px;
+  background: var(--w); box-shadow: 0 2px 6px rgba(0,0,0,.12);
+}
+.kr-bidang .judul { font-weight: 700; font-size: 1.05rem; margin-bottom: .35rem; }
+.kr-bidang p { margin: .1rem 0; font-size: .92rem; color: #344054; }
+
+.kr-anggota-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: .8rem; margin-bottom: 1.2rem; }
+.kr-anggota { position: relative; display: flex; gap: .95rem; padding: 1rem 1.1rem 1rem 1.3rem; }
+.kr-anggota::before {
+  content: ""; position: absolute; left: 0; top: 16px; bottom: 16px; width: 5px; border-radius: 0 6px 6px 0; background: var(--w);
+}
+.kr-avatar {
+  flex: 0 0 64px; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 1.3rem; border: 2px solid rgba(255,255,255,.95);
+  background: linear-gradient(160deg, rgba(255,255,255,.38), rgba(255,255,255,0) 55%), var(--w);
+  box-shadow: 0 6px 14px rgba(20,35,70,.20), inset 0 1px 0 rgba(255,255,255,.55), inset 0 -3px 6px rgba(0,0,0,.12);
+}
+.kr-anggota .nama { font-weight: 700; line-height: 1.25; }
+.kr-anggota .jabatan { color: var(--abu); font-size: .9rem; margin-bottom: .3rem; }
+.kr-anggota .tentang { font-size: .92rem; color: #344054; line-height: 1.5; }
+.kr-catatan { color: var(--abu-muda); font-size: .85rem; margin-top: 2rem; }
+
+/* ---------- Cadangan bila browser belum mendukung blur ---------- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  [data-testid="stForm"], [data-testid="stMetric"], [data-testid="stExpander"], .kr-hero,
+  .kr-teks, .kr-daftar, .kr-k, .kr-orang, .kr-bidang, .kr-anggota, [data-testid="stSidebar"] {
+    background: rgba(255,255,255,.92);
+  }
+}
+/* ---------- Bila pengguna memilih mengurangi transparansi ---------- */
+@media (prefers-reduced-transparency: reduce) {
+  [data-testid="stForm"], [data-testid="stMetric"], [data-testid="stExpander"], .kr-hero,
+  .kr-teks, .kr-daftar, .kr-k, .kr-orang, .kr-bidang, .kr-anggota, [data-testid="stSidebar"] {
+    background: #FFFFFF; -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+}
+@media (max-width: 640px) {
+  .kr-hero { padding: 2.2rem 1.3rem 6.2rem; border-radius: 24px; }
+}
