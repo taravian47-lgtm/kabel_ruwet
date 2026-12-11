@@ -128,7 +128,7 @@ ANGGOTA = [
     {"nama": "Guruh viantara Putra", "bidang": "Audio", "jabatan": "Koordinator",
      "tentang": "[Satu kalimat tentang diri Anda.]", "foto": ""},
     {"nama": "Alexander Bram Hendrawan", "bidang": "Audio", "jabatan": "Anggota",
-     "tentang": "[Satu kalimat tentang diri Anda.]", "foto": ""},
+     "tentang": "[Satu kalimat tentang diri Anda.]", "foto": "Foto Profile/Desain Tanpa Judul.jpg"},
     {"nama": "Nama Anggota Audio 2", "bidang": "Audio", "jabatan": "Anggota",
      "tentang": "[Satu kalimat tentang diri Anda.]", "foto": ""},
 
