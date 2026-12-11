@@ -27,6 +27,6 @@ halaman = st.navigation(
 )
 
 with st.sidebar:
-    st.caption(f"{konten.NAMA_SITUS}\n\n © {konten.NAMA_TIM} {konten.NAMA_GEREJA}")
+    st.caption(f"{konten.NAMA_SITUS}\n\n ©{konten.NAMA_TIM} {konten.NAMA_GEREJA}")
 
 halaman.run()
