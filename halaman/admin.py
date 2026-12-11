@@ -1,4 +1,4 @@
-"""Halaman Admin: laporan kerusakan, peminjaman, INVENTARIS alat, dan unduh data."""
+"""Halaman Admin: laporan kerusakan, peminjaman, INVENTARIS alat, notifikasi email, dan unduh data."""
 import hmac
 
 import streamlit as st
@@ -6,8 +6,8 @@ import streamlit as st
 import konten
 from bantu import (
     SHEET_INVENTARIS, SHEET_KERUSAKAN, SHEET_PEMINJAMAN, baca, coba, hapus_baris,
-    hitung_dipinjam, lengkapi_id_kosong, pastikan_koneksi, peta_alat, tabel_inventaris,
-    tambah_alat, ubah_baris,
+    hitung_dipinjam, kirim_email, lengkapi_id_kosong, pastikan_koneksi, peta_alat,
+    ringkasan_email, tabel_inventaris, tambah_alat, ubah_baris,
 )
 
 st.title("Admin")
@@ -55,7 +55,9 @@ df_rusak = baca(SHEET_KERUSAKAN)
 df_pinjam = baca(SHEET_PEMINJAMAN)
 df_inv = baca(SHEET_INVENTARIS)
 
-tab1, tab2, tab3, tab4 = st.tabs(["Laporan kerusakan", "Peminjaman", "Inventaris", "Unduh data"])
+tab1, tab2, tab3, tab5, tab4 = st.tabs(
+    ["Laporan kerusakan", "Peminjaman", "Inventaris", "Notifikasi email", "Unduh data"]
+)
 
 # =====================================================================
 # LAPORAN KERUSAKAN
@@ -140,6 +142,10 @@ with tab3:
         jumlah_baru = st.number_input("Jumlah alat", min_value=1, max_value=9999, value=1, step=1, key=f"ia_jumlah_{ki}")
         lokasi_baru = st.text_input("Lokasi alat", placeholder="Contoh: lemari ruang kontrol", key=f"ia_lokasi_{ki}")
         ket_baru = st.text_area("Keterangan", key=f"ia_ket_{ki}")
+        bisa_baru = st.checkbox(
+            "Alat ini boleh dipinjam (hilangkan centang untuk alat permanen)",
+            value=True, key=f"ia_bisa_{ki}",
+        )
         tambah = st.form_submit_button("Tambah alat", type="primary")
 
     if tambah:
@@ -158,6 +164,7 @@ with tab3:
                     "Jumlah": int(jumlah_baru),
                     "Lokasi": lokasi_baru.strip()[:150],
                     "Keterangan": ket_baru.strip()[:500],
+                    "Bisa Dipinjam": "Ya" if bisa_baru else "Tidak",
                 })
 
             if coba(_simpan):
@@ -187,6 +194,10 @@ with tab3:
                 jumlah_u = st.number_input("Jumlah alat", min_value=1, max_value=9999, value=max(a["jumlah"], 1), step=1)
                 lokasi_u = st.text_input("Lokasi alat", value=a["lokasi"])
                 ket_u = st.text_area("Keterangan", value=a["keterangan"])
+                bisa_u = st.checkbox(
+                    "Alat ini boleh dipinjam (hilangkan centang untuk alat permanen)",
+                    value=a["bisa_dipinjam"],
+                )
                 simpan_u = st.form_submit_button("Simpan perubahan alat", type="primary")
 
             if simpan_u:
@@ -205,6 +216,7 @@ with tab3:
                     "Jumlah": int(jumlah_u),
                     "Lokasi": lokasi_u.strip()[:150],
                     "Keterangan": ket_u.strip()[:500],
+                    "Bisa Dipinjam": "Ya" if bisa_u else "Tidak",
                 }):
                     st.session_state.pesan_admin = f"Alat {pilih_alat} diperbarui."
                     st.session_state.kunci_inv += 1
@@ -243,6 +255,34 @@ with tab3:
 
     st.subheader("Seluruh isi inventaris")
     st.dataframe(df_inv, hide_index=True)
+
+# =====================================================================
+# NOTIFIKASI EMAIL
+# =====================================================================
+with tab5:
+    st.subheader("Notifikasi peminjaman lewat email")
+    st.caption(
+        "Setiap ada peminjaman baru, email dikirim ke semua alamat penerima. Pengaturan email "
+        "(pengirim, Sandi Aplikasi Gmail, dan daftar penerima) ada di Secrets bagian [email]."
+    )
+    ringkas = ringkasan_email()
+    if not getattr(konten, "NOTIF_PEMINJAMAN", True):
+        st.warning("Notifikasi dimatikan lewat pengaturan NOTIF_PEMINJAMAN di konten.py.")
+    if not ringkas:
+        st.warning("Email belum diatur. Lengkapi bagian [email] di Secrets (lihat panduan).")
+    else:
+        st.markdown(f"**Pengirim:** {ringkas['pengirim']}")
+        st.markdown(f"**Penerima ({len(ringkas['penerima'])} alamat):** " + ", ".join(ringkas["penerima"]))
+        if st.button("Kirim email percobaan"):
+            with st.spinner("Mengirim..."):
+                status, info = kirim_email(
+                    f"[{konten.NAMA_SITUS}] Email percobaan",
+                    "Ini email percobaan dari website. Jika Anda menerimanya, notifikasi peminjaman sudah berfungsi.",
+                )
+            if status:
+                st.success(info)
+            else:
+                st.error(info)
 
 # =====================================================================
 # UNDUH
