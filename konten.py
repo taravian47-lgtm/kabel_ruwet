@@ -211,5 +211,10 @@ KONDISI_KEMBALI = ["Baik semua", "Ada yang bermasalah"]
 # True  = tabel riwayat laporan & peminjaman terlihat oleh siapa saja yang membuka website
 # False = tabel hanya terlihat oleh admin (nomor kontak peminjam TIDAK pernah ditampilkan publik)
 TAMPILKAN_INVENTARIS_PUBLIK = True
+
 TAMPILKAN_RIWAYAT_PUBLIK = True
 JUMLAH_BARIS_RIWAYAT = 15
+
+NOTIF_PEMINJAMAN = True
+
+ALAMAT_WEBSITE = ""
