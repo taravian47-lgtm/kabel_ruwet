@@ -6,8 +6,8 @@ import streamlit as st
 import konten
 from bantu import (
     SHEET_KERUSAKAN, SHEET_PEMINJAMAN, baca, buat_id, coba, fmt_waktu,
-    gabung_alat, hari_ini, hitung_dipinjam, id_dari_label, pastikan_koneksi,
-    pecah_alat, peta_alat, riwayat_boleh_tampil, sekarang, stok_tersedia,
+    gabung_alat, hari_ini, hitung_dipinjam, id_dari_label, kirim_notifikasi_peminjaman,
+    pastikan_koneksi, pecah_alat, peta_alat, riwayat_boleh_tampil, sekarang, stok_tersedia,
     tambah_baris, tampilkan_tabel, ubah_baris,
 )
 
@@ -30,8 +30,10 @@ st.title("Peminjaman Alat")
 df = baca(SHEET_PEMINJAMAN)
 aktif = df[df["Status"] == "Dipinjam"]
 
-peta = peta_alat()                 # daftar alat dari tab Inventaris
+peta = peta_alat()                 # semua alat di tab Inventaris
 dipinjam = hitung_dipinjam(df)     # unit yang sedang dipinjam per ID alat
+# Hanya alat yang ditandai "Bisa Dipinjam = Ya" yang muncul di form pengambilan.
+peta_pinjam = {i: a for i, a in peta.items() if a["bisa_dipinjam"]}
 
 
 def tersedia(id_alat: str) -> int:
@@ -48,9 +50,18 @@ with tab_ambil:
     pesan = st.session_state.pop("pesan_ambil", None)
     if pesan:
         st.success(pesan)
+    peringatan = st.session_state.pop("peringatan_ambil", None)
+    if peringatan:
+        st.warning(peringatan)
+        detail = st.session_state.pop("detail_ambil", "")
+        if detail:
+            with st.expander("Detail teknis (untuk pengurus)"):
+                st.code(detail)
 
     if not peta:
         st.info("Inventaris alat belum diisi. Admin perlu menambahkan alat di halaman Admin terlebih dahulu.")
+    elif not peta_pinjam:
+        st.info("Belum ada alat yang bisa dipinjam. Admin dapat mengaturnya di Admin, tab Inventaris.")
     else:
         kiri, kanan = st.columns([3, 2], gap="large")
         with kiri:
@@ -58,7 +69,7 @@ with tab_ambil:
             kontak = st.text_input("Nomor HP atau WhatsApp", key=f"pa_kontak_{ka}")
             keperluan = st.text_input("Untuk kegiatan apa?", key=f"pa_perlu_{ka}")
             alat_dipilih = st.multiselect(
-                "Alat yang dipinjam", list(peta),
+                "Alat yang dipinjam", list(peta_pinjam),
                 format_func=lambda i: f'{peta[i]["label"]} (tersedia {tersedia(i)} dari {peta[i]["jumlah"]})',
                 key=f"pa_alat_{ka}",
             )
@@ -122,6 +133,15 @@ with tab_ambil:
                     }
                     if coba(tambah_baris, SHEET_PEMINJAMAN, data):
                         st.session_state.pesan_ambil = f"Pengambilan tercatat dengan nomor {id_pinjam}."
+                        if getattr(konten, "NOTIF_PEMINJAMAN", True):
+                            with st.spinner("Mengirim notifikasi ke admin..."):
+                                status_email, info_email = kirim_notifikasi_peminjaman(data)
+                            if status_email is False:
+                                st.session_state.peringatan_ambil = (
+                                    "Peminjaman sudah tercatat, tetapi email notifikasi ke admin belum terkirim. "
+                                    "Mohon kabari admin secara langsung."
+                                )
+                                st.session_state.detail_ambil = info_email
                         naikkan("kunci_ambil")
                         st.rerun()
 
